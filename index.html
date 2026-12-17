@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معلم برتر</title>
+<style>
+body{font-family:Tahoma,Arial;background:#f3f6fa;color:#172033;margin:0;padding:24px}main{max-width:760px;margin:auto}header,.card{background:white;border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 4px 18px #0001}header{background:#115e59;color:white;text-align:center}input{font:inherit;padding:12px;width:95%;border:1px solid #ccd3dc;border-radius:9px}.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:12px}.stars{direction:ltr;white-space:nowrap}button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 11px;margin:2px}.stars button{background:#edf1f5;color:#777;font-size:18px}.stars button.on{background:#fff0bd;color:#b77900}.primary{background:#0f766e;color:white;width:100%;padding:13px;margin-top:16px}.small{color:#667085;font-size:13px;line-height:1.8}.rank{padding:10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+</style><main>
+<header><h1>🏆 معلم برتر</h1><p>با احترام و انصاف به کیفیت آموزش امتیاز بدهید.</p></header>
+<section class="card"><label>نام دانش‌آموز</label><p><input id="student" maxlength="40" placeholder="نام کوچک یا نام مستعار"></p><p class="small">برای حفظ حریم خصوصی، نام خانوادگی یا اطلاعات شخصی وارد نکنید.</p></section>
+<section class="card"><h2>امتیازدهی به معلمان</h2><p class="small">برای هر معلم از ۱ تا ۵ ستاره انتخاب کنید.</p><div id="teachers"></div><button class="primary" id="save">ثبت امتیازها</button><p id="status"></p></section>
+<section class="card"><h2>رتبه‌بندی</h2><div id="ranking"></div><p class="small">نسخه آزمایشی: رأی‌ها فقط در همین مرورگر ذخیره می‌شوند و هنوز بین دانش‌آموزان مشترک نیستند.</p></section>
+</main><script>
+const names=["فتحیان","برجسته","عطاریان","کشاورز","اکبری","موسوی","عشاق","محققی","عرفان","قدمیاری","مرادی","صبوری"];
+const key="moallem-bartar-v1";let votes=JSON.parse(localStorage.getItem(key)||"{}"),chosen={};
+names.forEach(n=>{let r=document.createElement("div");r.className="row";let t=document.createElement("b");t.textContent=n;let s=document.createElement("div");s.className="stars";for(let i=1;i<=5;i++){let b=document.createElement("button");b.textContent="★";b.onclick=()=>{chosen[n]=i;[...s.children].forEach((x,j)=>x.classList.toggle("on",j<i))};s.append(b)}r.append(t,s);teachers.append(r)});
+function draw(){let data=names.map(n=>{let a=Object.values(votes).map(v=>v[n]).filter(Boolean);return {n,avg:a.length?a.reduce((x,y)=>x+y,0)/a.length:0,count:a.length}}).sort((a,b)=>b.avg-a.avg);ranking.innerHTML=data.map((x,i)=>`<div class="rank"><span>${i===0&&x.count?"🏆 ":""}${i+1}. ${x.n}</span><b>${x.count?x.avg.toFixed(1)+" از ۵":"بدون رأی"}</b></div>`).join("")}
+save.onclick=()=>{let n=student.value.trim();if(!n){status.textContent="ابتدا نام دانش‌آموز را وارد کنید.";return}if(!Object.keys(chosen).length){status.textContent="حداقل به یک معلم امتیاز بدهید.";return}votes[n]=chosen;localStorage.setItem(key,JSON.stringify(votes));chosen={};document.querySelectorAll(".stars button").forEach(b=>b.classList.remove("on"));status.textContent="امتیازها در این مرورگر ذخیره شد.";draw()};draw();
+</script></html>
